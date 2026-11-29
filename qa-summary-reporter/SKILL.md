@@ -38,7 +38,7 @@ Consolidates real results into a report and gives a release verdict. Inside `qa-
 # Test Summary Report — <Feature/release>
 (common header: date, version, build/commit [Needs input if missing], environment, data sources)
 
-## 1. Executive Verdict: Go | Conditional Go | No-Go
+## 1. Executive Verdict: Go | Conditional Go | No-Go | Cannot conclude
 3–5 lines of reasoning, citing each met/unmet criterion.
 Conditions (Conditional Go only): mandatory tasks, owner, due date, how to verify.
 
