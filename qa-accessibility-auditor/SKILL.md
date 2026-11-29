@@ -36,7 +36,7 @@ If the target has no UI (CLI, script, API only), say "Not applicable: no UI" and
 ## Environment / tools
 
 - A scanner or Playwright may be installed outside the repo (state where) or be unavailable; the built-in browser or browser pane can be used instead. Evidence from a pane run is recorded as "ran in pane".
-- Contrast: compare computed colors, not the stylesheet, against 4.5:1 for text and 3:1 for UI components and borders. Check both dark and light themes.
+- Contrast: compare computed colors, not the stylesheet, against 4.5:1 for text and 3:1 for UI components and borders. Check both dark and light themes. When auditing static code without a running browser, you may compute contrast from stylesheet values if you label those findings `stylesheet-derived` and list live computed contrast under `Not Run`.
 - Reflow at 360 px and 320 px width (no horizontal scroll, nothing cut off), plus a keyboard-only path through each flow.
 
 ## Findings table

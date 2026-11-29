@@ -23,6 +23,7 @@ Black-box checks a QA can run safely on a test environment. For code-level revie
 - Input handling: special characters, scripts and SQL-like text are stored or shown as plain data, not executed.
 - Transport and headers: HTTPS only, cookies `HttpOnly` / `Secure`, security headers present.
 - Error pages do not reveal stack traces or internal paths.
+- Request payload limits: oversized `POST`/`PUT` bodies or malformed `Content-Length` headers are rejected cleanly (`413`/`400`) without OOM or thread starvation.
 - Passive scan (for example OWASP ZAP baseline) on the test URL, with findings triaged by hand.
 
 ## 3. Accessibility (NF-A11Y)
