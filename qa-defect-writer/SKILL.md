@@ -47,7 +47,7 @@ Standardizes bugs into reports a developer can reproduce immediately, and tracks
 | Steps to Reproduce | 1. ... 2. ... 3. ... |
 | Actual Result | ... |
 | Expected Result | ... (source: spec REQ-xx / approved default TC-xx / code behavior / none) |
-| Evidence | log: ..., screenshot: ... |
+| Evidence | log: ..., repro command: ..., screenshot: ... |
 | Notes / Hypothesis (unconfirmed) | ... |
 ```
 
