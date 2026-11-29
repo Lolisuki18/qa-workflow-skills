@@ -25,7 +25,7 @@ Generates a systematic test case table and an RTM proving requirement coverage. 
 3. **Generate test cases** with the standard columns (below). Group by Module; assign stable IDs `TC-<MODULE>-<3-digit number>` (e.g. `TC-LOGIN-001`).
 4. **Assign Priority** from the plan's Risk Analysis (table below).
 5. **Assign Execution Type** from the plan's strategy; if the plan is silent, use the hints below and mark as "proposed".
-6. **Build the RTM** and self-check: any requirement missing Negative/Permission → add cases or record why "not applicable".
+6. **Build the RTM** and self-check: any requirement missing Negative/Permission → add cases or record why "not applicable" (for single-user CLI/library targets with no auth, state `Permission: N/A (no auth)` once in the RTM summary instead of repeating per row).
 7. **Save and present** (last section).
 
 ## Required columns
