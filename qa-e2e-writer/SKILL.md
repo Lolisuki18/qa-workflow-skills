@@ -12,7 +12,7 @@ Turns approved test cases into scripts that actually run. Inside `qa-lifecycle` 
 ## Rules
 
 - **Language:** reply and write artifacts in the user's language (English or Vietnamese); keep IDs and column names in English and translate placeholders (`[Needs input: ...]` → `[Cần bổ sung: ...]` for Vietnamese).
-- **Input:** `qa-artifacts/02-test-matrix.md` (or CSV), approved. Missing → suggest running `qa-test-matrix-writer`; if the user insists, ask for the list of cases to test.
+- **Input:** `qa-artifacts/[<module>/]02-test-matrix.md` (or CSV), with `Status: Approved`. Missing → suggest running `../qa-test-matrix-writer/`; still `Status: Draft` → stop and ask the user to approve the matrix first; if the user insists on skipping, ask for the list of cases to test.
 - **Anti-hallucination:**
   - Never record Pass/Fail for a case that was not actually run. A Manual case may be recorded by you only if you actually executed it and have evidence; otherwise it is `Not Run`. A case needing a real person or device stays `Not Run`.
   - `Informational` = observed, but there is no oracle or threshold to judge it against; record what was seen. It is not Pass or Fail.
