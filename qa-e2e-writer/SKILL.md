@@ -27,7 +27,8 @@ Turns approved test cases into scripts that actually run. Inside `qa-lifecycle` 
 2. **Manual** → when the Manual group has cases, read `references/exploratory-charters.md` (not otherwise). Produce:
    - A quick manual run script grouped by module/flow to minimize context switching (each row: TC ID · steps · data · expected result · a cell for the user to mark Pass/Fail/Blocked).
    - Exploratory charters per feature: double-click, Back, reload mid-flow, network loss, heavy/wrong-format files...
-   - Wait for the user's results; record only what they report.
+   - The run script is optional when you execute the cases yourself. Record only results the user reports or that you executed with evidence (mark those `executed by assistant` and name the pane or tool); everything else stays `Not Run`.
+   - A case only partly done (for example 360 px checked, 200% zoom not) is `Partially executed`: list what was and was not done; it does not count as Pass.
 3. **Auto (browser)** → when the Auto (browser) group has cases, read `references/playwright-standards.md` (not otherwise), then:
    1. Inspect the repo and the environment (see "Environment / tools"): is Playwright already present (`playwright.config.*`, `package.json`), test folder layout, baseURL, how to start the app. Not present → ask before installing anything or adding dependencies.
    2. Inspect the DOM/code of the relevant pages to choose locators.
