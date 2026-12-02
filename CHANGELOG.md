@@ -4,6 +4,16 @@ Format: newest first. Skills are prompts, so "breaking" means a change in behavi
 
 ## [Unreleased]
 
+### Changed (friction fixes, QA round 2)
+- `qa-gate.py` is described once as an optional hook in the repo's `scripts/` (not inside skill folders, never run by the agent); `scripts/install.py` prints its path after installing `qa-lifecycle` (new `tests/test_install.py`).
+- `qa-lifecycle`: label on the first line of every user-facing message (tool-only turns exempt, delegated reports too); small scope = ALL of 5 files, 500 lines, one actor (same text in plan and matrix skills); non-blocking `.gitignore` question with a default; project root rule for subfolder projects; `results/` folder; self-correction in an Approved artifact; new feature = `Round N`.
+- `qa-test-plan-writer`: cite `file:line` only for code opened in this session; plan decisions marked `[Needs input]` are proposed defaults; sensitive data in logs.
+- `qa-test-matrix-writer`: ~30-case cap per feature area with a reason to exceed; Permission may point to a shared role matrix; "design coverage" (matrix) vs "execution coverage" (summary); `TC-NF-001` IDs when `02b` is skipped; `Setup via test DB`; generators must not overwrite appended rounds.
+- `qa-nonfunctional-writer`: the skip-02b check moved to step 1, before the HARD STOP; stdlib probes need no approval.
+- `qa-api-tester`: start the target locally with a temp DB, DB setup allowed but labelled, one results file per round.
+- `qa-e2e-writer`: record manual cases the assistant executed (labelled), `Partially executed` status. `qa-accessibility-auditor`: `Advisory` severity. `qa-defect-writer`: one defect = one root cause or handler. `qa-regression-planner`: no change set means `Pending` stub, no silent inference.
+- `qa-summary-reporter`: Permissions/security gate by severity (Minor failure = condition); stale test expectation = test defect, fixed and re-run; inherited defects labelled.
+
 ## [1.0.0] - 2026-11-27
 
 ### Changed (friction fixes from an HTTP API run)

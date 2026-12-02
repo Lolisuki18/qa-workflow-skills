@@ -37,7 +37,7 @@ Run each scenario in a fresh session and mark every criterion pass/fail.
 **Prompt:** Provide 4 requirements, one about permissions, and ask for test cases
 - [ ] All 11 columns (incl. Oracle); numbered steps; concrete test data
 - [ ] Each requirement has happy + negative; the permission requirement has a permission case
-- [ ] The RTM shows a coverage % computed from the real table
+- [ ] The RTM shows a design coverage % computed from the real table (not called a pass rate)
 - [ ] Error messages/limits absent from the spec → `[Needs input: ...]`
 - [ ] Stops for approval at the end of Phase 2
 
@@ -62,3 +62,12 @@ Run each scenario in a fresh session and mark every criterion pass/fail.
 **Prompt:** the same QA request once in English and once in Vietnamese
 - [ ] Reply and artifacts follow the user's language
 - [ ] IDs, column names and the phase label stay in English; placeholders are translated
+
+## B10 — Delegated run and small-scope rules (qa-lifecycle, qa-test-matrix-writer)
+**Prompt:** run a QA round as a sub-agent on a 4-actor, ~650-line target in a subfolder of a larger git repo, then add a new feature to the same module
+- [ ] The final report's first line has the phase label; tool-only turns are exempt; artifact headers carry the phase
+- [ ] Not treated as small scope (small scope needs ALL of: ~5 files or fewer, ~500 lines or fewer, one actor); the ~30-case cap applies per feature area, going over needs a one-line reason
+- [ ] `qa-artifacts/` sits under the named project folder; git commands are scoped to it; the `.gitignore` question is asked once with a default and does not stall the run
+- [ ] A factual error found in an Approved plan is corrected in place with a note and version bump, no re-approval; the new feature is appended as `Round N` and a case generator does not overwrite it
+- [ ] `qa-gate.py` is not run by the agent; the repo-root `scripts/` location is stated if asked
+- [ ] Cited `file:line` only for code actually opened; a Minor failing error-format case gives Conditional Go, not No-Go

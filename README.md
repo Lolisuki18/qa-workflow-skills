@@ -76,7 +76,7 @@ Source: `Test-skill/qa-artifacts/habitly/05-summary-report.md`, quoted verbatim.
 ````markdown
 ## 1. Executive Verdict: No-Go
 - Open Blocker is 1 (DEF-001, No-Go cell: ≥ 1) and Executed Rate is 94.8% (55/58, No-Go cell: < 95%).
-- Met: P0 pass 100% (8/8), P1 pass 95.8% (23/24), Blocked 0, open Critical 0, RTM coverage 100% (8/8), nothing Fixed-but-not-re-tested.
+- Met: P0 pass 100% (8/8), P1 pass 95.8% (23/24), Blocked 0, open Critical 0, design coverage 100% (8/8), nothing Fixed-but-not-re-tested.
 - Not meeting the Go column: overall pass rate 93.1% (54/58, needs ≥ 95%), open Major 1 (DEF-003, needs 0), Executed Rate.
 - What would change it: DEF-001 is rated Blocker by the severity decision tree (the page is dead in the affected configuration) but Priority P2 (rare configuration). If the user re-rates DEF-001 to Major, the Blocker cell clears; the 3 `Not Run` cases (a real person, a real device and a midnight wait) still hold Executed Rate at 94.8% until the user reports them.
 
