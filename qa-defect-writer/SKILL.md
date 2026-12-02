@@ -17,7 +17,7 @@ Standardizes bugs into reports a developer can reproduce immediately, and tracks
   - Never invent environment, browser/OS/build versions, reproduction steps, frequency, error messages.
   - Missing → `[Needs input: ...]` and ask (batch into one short list of questions, not piecemeal).
   - Never state a root cause as certain. A hypothesis goes in "Notes/Hypothesis (unconfirmed)". Finding and fixing the cause is the developer's job.
-- **One defect, one problem.** Several symptoms of one cause → link them in notes; split when two phenomena are independent.
+- **One defect = one root cause or one handler/behavior.** Several symptoms of the same cause or handler (for example one 501 handler hit by four HTTP methods) are one defect with the symptoms listed; split when two phenomena are independent.
 - Duplicate check: compare with the existing `04-defects.md` before creating; suspected duplicate → ask.
 - Neutral tone: describe events, never blame.
 
