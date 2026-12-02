@@ -13,7 +13,7 @@ Turns a raw specification into an approvable Test Plan, **and** points out where
 
 - **Language:** reply and write artifacts in the user's language (English or Vietnamese); keep IDs and column names in English and translate placeholders (`[Needs input: ...]` → `[Cần bổ sung: ...]` for Vietnamese).
 - Rely only on real input (SRS, Use Case, ticket, codebase). Never invent requirements, endpoints, roles or environments. Missing → `[Needs input: ...]` or an open question with a suggested default.
-- Inferred from code/UI with no spec → label `[Inferred from code — needs confirmation]` and cite `file:line` for every inferred requirement or code finding.
+- Inferred from code/UI with no spec → label `[Inferred from code — needs confirmation]` and cite `file:line` for every inferred requirement or code finding, only for code you opened in this session (re-read the cited lines before writing the finding); otherwise write `[Needs input]` or "not read". Decisions in the plan marked `[Needs input]` are proposed defaults until approved.
 - Explain in developer language; attach to each finding the reason "why this tends to cause bugs".
 - Write the plan only, not detailed test cases (that is `qa-test-matrix-writer`'s job).
 
@@ -38,14 +38,14 @@ Walk each requirement through this checklist:
 | Non-functional | Performance, security, browser/device compatibility, i18n mentioned? |
 | Dependencies | External services (email, payment, SMS)? Is a sandbox available? |
 | Abuse protection | Rate limiting per IP/account/endpoint? Brute-force and enumeration protection (login, OTP, password reset)? |
-| Observability | Are sensitive actions (permission change, deletion, account lock, login failures) written to an audit log/telemetry so they can be traced? |
+| Observability | Are sensitive actions (permission change, deletion, account lock, login failures) written to an audit log/telemetry so they can be traced? Is sensitive data kept out of logs? |
 | Output & console (CLI/script targets) | stdout/stderr encoding and code page, exit codes, terminal width, pipes/stdin, locale. Compare the developer's own tests against the spec: what can they not see (for example output captured in memory hides encoding errors)? |
 
 For each finding write one row: requirement ID · issue · type · clarifying question · **suggested default** (so the user can answer "ok"). Rank by impact on testability. If a finding is a "blocker" (tests cannot be written without clarification), list it first.
 
 ### Step 3 — Draft the Test Plan
-- **Small scope** (< ~500 lines or 1 actor): keep sections compact and skip Step 2 audit groups that are N/A (state "Skipped N/A groups: ..." in one line).
-File structure `01-test-plan.md`: header (`- **Phase:** ...`, `- **Date:** ...`, `- **Version:** ...`, `- **Status:** Draft` on its own line for `qa-gate.py`, `- **Requirement source:** ...`) → 1. Requirement Audit → 2. Scope → 3. Risk Analysis → 4. Strategy → 5. Environment & data → 6. Entry/Exit → 7. Open questions & assumptions. Fill each section per the points below.
+- **Small scope** (ALL of: about 5 or fewer source files, about 500 lines or fewer, one actor): keep sections compact and skip Step 2 audit groups that are N/A (state "Skipped N/A groups: ..." in one line).
+File structure `01-test-plan.md`: header (`- **Phase:** ...`, `- **Date:** ...`, `- **Version:** ...`, `- **Status:** Draft` on its own line (read by the optional `qa-gate.py` hook), `- **Requirement source:** ...`) → 1. Requirement Audit → 2. Scope → 3. Risk Analysis → 4. Strategy → 5. Environment & data → 6. Entry/Exit → 7. Open questions & assumptions. Fill each section per the points below.
 
 1. **Scope**
    - In-scope: modules/flows/roles/platforms, tagged with requirement IDs.

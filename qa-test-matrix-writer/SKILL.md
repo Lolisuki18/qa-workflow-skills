@@ -21,11 +21,11 @@ Generates a systematic test case table and an RTM proving requirement coverage. 
 ## Process
 
 1. **Load requirements:** list every in-scope Req/UC ID from the test plan.
-2. **Pick techniques** per requirement (guide table in the reference file). At minimum: a happy path, ≥ 1 negative, and if permissions apply ≥ 1 permission case. **Small scope** (about 5 or fewer source files, or about 500 lines or fewer, one actor): aim at roughly one happy + one negative + one boundary case per requirement, chosen by equivalence classes (one representative per class), soft cap ~30 cases unless the user asks for more. To bundle, put several inputs of the same class into one case's Test Data (one main idea per case still applies) and say in the summary what was bundled.
-3. **Generate test cases** with the standard columns (below). Group by Module; assign stable IDs `TC-<MODULE>-<3-digit number>` (e.g. `TC-LOGIN-001`).
+2. **Pick techniques** per requirement (guide table in the reference file). At minimum: a happy path, ≥ 1 negative, and if permissions apply ≥ 1 permission case. **Small scope** (ALL of: about 5 or fewer source files, about 500 lines or fewer, one actor): aim at roughly one happy + one negative + one boundary case per requirement, chosen by equivalence classes (one representative per class). The soft cap is ~30 cases per feature area, not for the whole target: more requirements or roles legitimately exceed it; go over a per-area cap only with a one-line reason in the summary (or when the user asks). To bundle, put several inputs of the same class into one case's Test Data (one main idea per case still applies) and say in the summary what was bundled.
+3. **Generate test cases** with the standard columns (below). Group by Module; assign stable IDs `TC-<MODULE>-<3-digit number>` (e.g. `TC-LOGIN-001`). When `02b` is skipped, record non-functional cases here with module `NF-PERF`/`NF-SEC`/... and IDs `TC-NF-001`. A test setup that bypasses the product (aging rows in the test DB, a fake clock) is allowed: name it in Pre-condition as `Setup via test DB`.
 4. **Assign Priority** from the plan's Risk Analysis (table below).
 5. **Assign Execution Type** from the plan's strategy; if the plan is silent, use the hints below and mark as "proposed".
-6. **Build the RTM** and self-check: any requirement missing Negative/Permission → add cases or record why "not applicable" (for single-user CLI/library targets with no auth, state `Permission: N/A (no auth)` once in the RTM summary instead of repeating per row).
+6. **Build the RTM** and self-check: any requirement missing Negative/Permission → add cases or record why "not applicable" (for single-user CLI/library targets with no auth, state `Permission: N/A (no auth)` once in the RTM summary instead of repeating per row; when one role matrix covers many requirements, write `covered by TC-AUTH-xxx (shared role matrix)` in the Permission column).
 7. **Save and present** (last section).
 
 ## Required columns
@@ -72,7 +72,7 @@ Map each requirement 1–1 to test cases:
 
 Rules:
 - Coverage column: `Full` / `Missing <type>` / `None`. Every "N/A" needs a reason.
-- At the end of the RTM print: total requirements, number `Full`, coverage % = Full / total. Compute only from the table you just built.
+- At the end of the RTM print: total requirements, number `Full`, **design coverage** % = Full / total. Compute only from the table you just built. It says cases exist, not that they passed; `qa-summary-reporter` reports **execution coverage** (requirements whose cases all passed).
 - Reverse direction: list "orphan" cases (not mapped to any requirement) so the user can keep or drop them.
 
 ## Output format
@@ -88,11 +88,11 @@ Default: a Markdown table in `qa-artifacts/02-test-matrix.md` (sections: counts 
 
 ## Present & Hard Stop
 
-1. Summary: total cases; distribution by Priority and Execution Type (counted from the real table); RTM coverage %; requirements missing which case types.
+1. Summary: total cases; distribution by Priority and Execution Type (counted from the real table); design coverage %; requirements missing which case types.
 2. Contradictions/clarifications found during design, each with a suggested default.
 3. **QA Advisor** block: why these case groups, which blind spots (permissions, network drop, double-click, boundary data) are covered or not, the default you will choose.
 4. **HARD STOP:** wait for approval. Do not start execution (Phase 3) before the matrix is `Approved`. If `02b-nonfunctional.md` exists, its table needs its own approval.
-5. **Regeneration:** if you generate the table from a script, the script must read the previous file's header (`Status`, version) and write it back. A regeneration or correction that does not add, remove or change the meaning of cases keeps `Status: Approved`. Adding, removing or changing cases (including expected results) bumps the version and needs re-approval: a one-line ask, not a full stop. A reset to `Draft` makes `qa-gate.py` block Phase 3.
+5. **Regeneration:** if you generate the table from a script, the script must read the previous file's header (`Status`, version) and write it back. A regeneration or correction that does not add, remove or change the meaning of cases keeps `Status: Approved`. Adding, removing or changing cases (including expected results) bumps the version and needs re-approval: a one-line ask, not a full stop. A reset to `Draft` makes the optional `qa-gate.py` hook block Phase 3. A new feature on an already QA'd module is a `Round N` section appended to the file (new cases continue the TC numbering); a generator must include appended rounds or not be re-run over the file (see `qa-lifecycle`).
 6. A defect raised against an `approved default` oracle must say so (see `qa-defect-writer`).
 
 ## Worked example
@@ -104,6 +104,6 @@ See `references/worked-example.md` for a sample output format (fictional data; r
 - [ ] Read `references/test-design-techniques.md` and used fitting techniques
 - [ ] All 11 columns (including `Oracle`); numbered Steps; concrete Test Data; verifiable Expected Result
 - [ ] Each requirement has happy + negative (+ permission if relevant) or a reason for N/A
-- [ ] RTM percentage computed from real data; orphan cases listed (if any)
+- [ ] Design coverage % computed from real data; orphan cases listed (if any)
 - [ ] No invented error messages/limits; gaps marked `[Needs input: ...]`
 - [ ] File saved and stopped awaiting approval
