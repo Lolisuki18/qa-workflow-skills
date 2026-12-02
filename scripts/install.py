@@ -179,8 +179,9 @@ def main() -> int:
         except OSError as e:
             rc = 1
             print(f"error     {src.name}: {e}", file=sys.stderr)
-    if not args.uninstall and any(s.name == "qa-lifecycle" for s in names):
-        print(f"optional hook (not inside any skill folder): {REPO / 'scripts' / 'qa-gate.py'}"
+    gate = REPO / "scripts" / "qa-gate.py"  # only the QA repo has this optional hook
+    if not args.uninstall and gate.exists() and any(s.name == "qa-lifecycle" for s in names):
+        print(f"optional hook (not inside any skill folder): {gate}"
               " - see docs/hard-stop-enforcement.md")
     return rc
 
