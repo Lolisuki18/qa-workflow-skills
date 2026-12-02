@@ -18,7 +18,7 @@ Chooses what to re-test, from evidence, so a small fix does not trigger a full r
 
 ## Process
 
-1. **Get the change set.** Build or release identifier, base to target (`git diff --stat <old>..<new>`), list of fixed defects (IDs from `04-defects.md`), and any known risky areas. Ask for what you cannot find.
+1. **Get the change set.** Build or release identifier, base to target (`git diff --stat <old>..<new>`), list of fixed defects (IDs from `04-defects.md`), and any known risky areas. Ask for what you cannot find. No change set yet (no fix or new build, or no git history): write `Pending: no change set` in `04b` and stop, or ask; do not infer changed files from defect locations silently. A hypothetical pre-fix plan is allowed only if every inferred row is labelled `[Inferred]`.
 2. **Map change → requirement.** For each changed file or module, find the requirements and test cases it serves, through the RTM, test titles, route or component names, and code references. Add the direct neighbours: callers, shared utilities, shared tables and APIs. Cite `file:line` or the RTM row.
 3. **Score risk.** Per case: priority (P0-P3), whether the area changed directly or indirectly, defect history (a module with past defects scores higher), recent flakiness, and business impact. Keep the scoring visible as three levels (High / Medium / Low) with a one-line reason, not a hidden number.
 4. **Build the three layers** (`references/regression-selection.md`):
