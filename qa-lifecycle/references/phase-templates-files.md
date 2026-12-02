@@ -81,7 +81,7 @@ Cases: N | P0: a | P1: b | P2: c | P3: d | Manual: x | Auto (browser): y | Auto 
 ## 2. Execution Summary
 | Total | Passed | Failed | Blocked | Not Run | Pass Rate |
 ## 3. Defect Statistics (Severity × Status)
-## 4. Requirement Coverage (from RTM)
+## 4. Requirement Coverage (design and execution coverage, from RTM)
 ## 5. Residual risks
 ## 6. Next actions (owner, due date)
 ## 7. Missing data
