@@ -45,7 +45,7 @@ If the target has no UI (CLI, script, API only), say "Not applicable: no UI" and
 | ID | Page / flow | Element or file:line | WCAG criterion | Severity | Issue | Fix | Evidence |
 ```
 
-Severity: **Blocker** = a user cannot complete a core task; **Major** = completing it is hard or confusing; **Minor** = friction or best practice. Evidence is a tool report file, a DOM snippet or the step the user can repeat. Failed items go to Phase 4 through `qa-defect-writer`.
+Severity: **Blocker** = a user cannot complete a core task; **Major** = completing it is hard or confusing; **Minor** = a real but small failure; **Advisory** = best practice that is not a WCAG failure (no defect needed, listed apart from failures). Evidence is a tool report file, a DOM snippet or the step the user can repeat. Evidence-backed failed items (not Advisory) go to Phase 4 through `qa-defect-writer`.
 
 ## QA Advisor block (end of response)
 
