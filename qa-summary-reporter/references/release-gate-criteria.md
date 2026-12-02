@@ -9,7 +9,8 @@ Quantitative thresholds to choose **Go / Conditional Go / No-Go**. These are **p
 | Pass Rate | Passed / Total |
 | Executed Rate | (Passed + Failed) / Total |
 | P0 Pass Rate | P0 Passed / P0 Total |
-| RTM Coverage | In-scope requirements with full coverage / total in-scope requirements |
+| Design coverage (RTM) | In-scope requirements with full coverage in the matrix / total in-scope requirements (cases exist; says nothing about results) |
+| Execution coverage | In-scope requirements whose cases all Passed / total (reported next to design coverage, not gated) |
 | Open Defect | Status ∈ {New, Open, Fixed (not yet re-tested), Re-test, Reopened}. QA cannot close defects: list `Re-test` ones separately as "Re-test (awaiting user close)" |
 
 `Conditional Go (provisional)` means the only open items are `Not Run` cases that need a person or device. Defects in `Re-test` status are listed as "awaiting user close": once the re-test passed they do not count as open Blocker/Critical, but the verdict says "pending user close" until the user closes them.
@@ -17,6 +18,8 @@ Quantitative thresholds to choose **Go / Conditional Go / No-Go**. These are **p
 `Not Run` and `Blocked` are **not** counted as Passed. `Informational` cases (including `Oracle: none` exploratory checks) are excluded from every rate and listed separately. Failures against an `approved default` (when no formal SRS exists) **do** count toward Pass Rate and open defects unless the user explicitly reclassifies them as `Informational`.
 
 `Not Run` cases that need a person or device (real terminal, phone, screen reader) are listed as "Not run: needs person". They do not by themselves force No-Go through the Executed Rate; they cap the verdict at Conditional Go until run, unless the user's thresholds say otherwise.
+
+A failing case caused by a stale test expectation is a test defect (`qa-e2e-writer` table): fix the test, re-run in the same round and say so; it is not a product defect and no loop back to development. A failure caused by a defect inherited from an earlier round counts with its original severity and is labelled `inherited (Round N)`.
 
 A criterion with no applicable cases (for example no permission cases because the target has no roles) is reported as `Go (N/A, <reason>)`, not silently dropped.
 
@@ -35,9 +38,9 @@ If the plan's exit criteria and these defaults differ: values the user confirmed
 | Open Critical | 0 | 0 (or a mitigation accepted in writing by the user/PO) | ≥ 1 without mitigation |
 | Open Major | 0 | ≤ 3, each with a recorded workaround and fix plan | > 3 or any Major without workaround |
 | Open Minor/Trivial | Any, logged in backlog | Any, logged in backlog | — |
-| RTM Coverage | 100% | ≥ 95%, missing requirements all P2/P3 | < 95% or missing P0/P1 requirements |
+| Design coverage | 100% | ≥ 95%, missing requirements all P2/P3 | < 95% or missing P0/P1 requirements |
 | Defects Fixed but not Re-tested | 0 | Allowed only for Minor/Trivial | Present at Major or above |
-| Permissions/security | All cases run and Pass | Same as Go | Any failing or unrun case |
+| Permissions/security | All cases run and Pass | Same as Go, or only Minor failures (listed as conditions) | Any unrun case, or a failing Blocker/Critical/Major access-control or data-exposure case |
 
 **Small-N rule (< ~10 cases in a priority class):** one failed case moves that class's rate by more than 10 points (1 of 7 = 85.7%), so the percentage alone is not a fair gate. For such a class, judge by the severity of the failing cases' defects instead of the rate: no open Blocker/Critical/Major and every failing case has a Minor/Trivial defect → **Conditional Go**, with the defects listed as conditions. Otherwise apply the normal cells. State the rule and the numbers in the report (for example "P1: 6/7 = 85.7%, small-N rule applied, 1 Minor defect DEF-002"). Classes with ≥ 10 cases keep the strict percentage gates. P0 stays 100% regardless of N.
 

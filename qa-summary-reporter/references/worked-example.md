@@ -18,7 +18,7 @@
 | P1 | 3 | 3 | 100% |
 | P2 | 2 | 1 | 50.0% (1 Not Run) |
 
-Defects: Critical × Open = 1; all other cells = 0. RTM Coverage: 4/4 requirements have cases, but REQ-04 has a Failed case.
+Defects: Critical × Open = 1; all other cells = 0. Design coverage: 4/4 requirements have cases; execution coverage 3/4 (REQ-04 has a Failed case).
 
 ## Threshold check (defaults, not yet confirmed)
 

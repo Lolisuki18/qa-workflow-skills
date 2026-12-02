@@ -26,7 +26,7 @@ Consolidates real results into a report and gives a release verdict. Inside `qa-
 3. **Compute:**
    - Execution: `Total`, `Passed`, `Failed`, `Blocked`, `Not Run`. `Pass Rate = Passed / Total` (and, where useful, `Passed / (Total − Not Run − Blocked)` labeled "of executed cases"). Also by Priority (especially P0, P1).
    - Defects: count by Severity × Status; open Blocker/Critical; open defects by Priority. QA cannot close defects, so list `Re-test` ones separately as "Re-test (awaiting user close)" and ask the user, in the same message as the report, to close the verified ones. With no answer the verdict reads "provisional until closed". This is not an approval stop: do not stall Phase 5. Not Run cases that need a person or device are listed as "Not run: needs person" (see the gate reference).
-   - RTM: requirements fully covered / total; requirements with Failed/Not Run cases; requirements with no cases.
+   - RTM: **design coverage** (requirements fully covered by cases / total) and **execution coverage** (requirements whose cases all Passed / total); requirements with Failed/Not Run cases; requirements with no cases.
 4. **Compare against thresholds** in the reference → choose the verdict. State **each** criterion: met/not met + figure.
 5. **Residual risks:** open defects, Blocked/Not Run cases, lightly tested areas (compare with the Test Plan's Risk Analysis), environment limits, unconfirmed assumptions.
 6. **Next actions:** concrete tasks, suggested owner/due date if known (unknown → `[Needs input]`).
@@ -51,7 +51,7 @@ By Priority: a P0/P1/P2/P3 table with the same columns.
 Matrix Severity (Blocker…Trivial) × Status (New/Open/Fixed/Re-test/Closed/Reopened/Won't Fix). List open defects with Severity ≥ Major.
 
 ## 4. Requirement Coverage (RTM)
-Total requirements · Fully covered · With Failed case · With Not Run case · Without cases. List risky requirements.
+Total requirements · Design coverage · Execution coverage · Fully covered · With Failed case · With Not Run case · Without cases. List risky requirements.
 
 ## 5. Residual risks
 ## 6. Next actions
