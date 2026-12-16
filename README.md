@@ -146,7 +146,7 @@ Just speak naturally, for example:
 - "The dev fixed 5 bugs, which tests should I re-run?" → `qa-regression-planner`
 - "Audit the checkout page for accessibility (WCAG)" → `qa-accessibility-auditor`
 
-Every `qa-lifecycle` response starts with the label `[QA Phase X/5: Phase Name]`. Phases 1 and 2 (and the non-functional design `02b`) have a **Hard Stop**: the AI waits for your approval before continuing. The regression-layer confirmation and the Phase 5 defect-closure question are asked but are not approval stops. For Claude Code an optional hook (`scripts/qa-gate.py`) enforces the stops with the artifact status; see [docs/hard-stop-enforcement.md](docs/hard-stop-enforcement.md).
+Every `qa-lifecycle` response starts with the label `[QA Phase X/5: Phase Name]`. Phases 1 and 2 (and the non-functional design `02b`) have a **Hard Stop**: the AI waits for your approval before continuing. The regression-layer confirmation and the Phase 5 defect-closure question are asked but are not approval stops. For Claude Code an optional hook (`scripts/qa-gate.py`) enforces the stops with the artifact status; see [docs/hard-stop-enforcement.md](docs/hard-stop-enforcement.md). An opt-in **release gate** (asked once at kickoff, default off) makes the same hook block release commands (`git tag`, `gh release create`, `npm publish`, `docker push`, ...) until the summary verdict is Go; see the same doc.
 
 ## Core principles
 

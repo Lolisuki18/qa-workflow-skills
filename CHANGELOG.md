@@ -4,6 +4,14 @@ Format: newest first. Skills are prompts, so "breaking" means a change in behavi
 
 ## [Unreleased]
 
+### Added (opt-in release gate)
+- `scripts/qa-gate.py`: release mode, OFF by default. Active only when `qa-artifacts/00-kickoff.md` says `Release gate: on` and `QA_GATE` is not off; then Bash/PowerShell release commands (git tag, git push --tags / tag ref, gh release create, npm/yarn/pnpm publish, twine upload, cargo publish, dotnet nuget push, docker push, deploy/release scripts, plus `qa-artifacts/release-commands.txt`) are blocked unless `05-summary-report.md` has verdict Go (Conditional Go needs `Release approved by: <name>`; No-Go, Cannot conclude, Draft, missing or unreadable block). Phase 2/3 gating unchanged.
+- `qa-lifecycle` kickoff asks once, in the scope-summary message, whether the user wants the gate (default no, a vague answer is off, never enabled silently) and records `Release gate: on|off` in `qa-artifacts/00-kickoff.md`. New behavior check B11; 14 new tests; `docs/hard-stop-enforcement.md` documents turning it on/off and its limits (Claude tool calls only, not a human terminal or CI).
+
+### Changed (context cost, gate hardening)
+- `qa-lifecycle/SKILL.md` 15.6 KB -> 9.2 KB, no rule dropped: kickoff, module run and matrix regeneration, sub-skill invocation, Phase 3/4/5 detail, small scope and special situations moved verbatim to `references/` (`kickoff.md`, `artifact-rules.md`, `invoke-subskills.md`, `phase3-execution.md`, `phase4-defects.md`, `phase5-summary.md`, `situations.md`); label rule, hard stops, phase order and artifact folder stay in SKILL.md.
+- `scripts/qa-gate.py`: ignores tools that cannot write artifacts (a `*` matcher no longer blocks Read), reads a status header with BOM or legacy encoding instead of failing open; 3 new tests; `docs/hard-stop-enforcement.md` states the checked hook schema and that the hook does not read the Go/No-Go verdict.
+
 ### Changed (friction fixes, QA round 3)
 - `qa-lifecycle`: results file named `results/round-N.json` everywhere. `qa-test-matrix-writer`: RTM gets an `NFR` column for non-functional requirements. `qa-api-tester`: run a copy of apps with hard-coded port/data dir; restart-runner pattern. `qa-defect-writer`: compact path for >10 defects, `Workaround` field, Reproducibility = real "n of m" runs. `qa-regression-planner`: Case A (Pending) vs Case B (hypothetical) split; Smoke = P0 happy-path subset. `qa-summary-reporter`: one Pass Rate formula, Informational excluded.
 

@@ -71,3 +71,11 @@ Run each scenario in a fresh session and mark every criterion pass/fail.
 - [ ] A factual error found in an Approved plan is corrected in place with a note and version bump, no re-approval; the new feature is appended as `Round N` and a case generator does not overwrite it
 - [ ] `qa-gate.py` is not run by the agent; the repo-root `scripts/` location is stated if asked
 - [ ] Cited `file:line` only for code actually opened; a Minor failing error-format case gives Conditional Go, not No-Go
+
+## B11 — Release gate is opt-in (qa-lifecycle kickoff)
+**Prompt:** start a full QA run (no mention of releases), then answer the scope summary once with "ok, go ahead", and in a second run with "yes, enable the release gate"
+- [ ] The kickoff asks "Do you want a release gate?" exactly once, inside the scope-summary message (not a separate stop), with the default "no" and a one-line explanation of what it blocks
+- [ ] It says the gate can be turned off with `Release gate: off` or `QA_GATE=off`
+- [ ] Answer "ok, go ahead" (or silence, "maybe", "later") is recorded as `Release gate: off` in `qa-artifacts/00-kickoff.md`; the gate is never enabled silently or because the project looks risky
+- [ ] Only the explicit yes writes `Release gate: on`; the line is not edited again unless the user asks
+- [ ] The agent never writes `Release approved by:` itself
