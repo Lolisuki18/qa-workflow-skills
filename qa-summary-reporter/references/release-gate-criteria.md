@@ -6,7 +6,7 @@ Quantitative thresholds to choose **Go / Conditional Go / No-Go**. These are **p
 
 | Metric | Formula |
 |---|---|
-| Pass Rate | Passed / Total |
+| Pass Rate | Passed / Total (Total excludes Informational; Blocked, Not Run stay in) |
 | Executed Rate | (Passed + Failed) / Total |
 | P0 Pass Rate | P0 Passed / P0 Total |
 | Design coverage (RTM) | In-scope requirements with full coverage in the matrix / total in-scope requirements (cases exist; says nothing about results) |
