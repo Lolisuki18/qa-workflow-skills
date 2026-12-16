@@ -21,7 +21,8 @@ User replies: "tried 3 times, every time; I have a screenshot; staging, I don't 
 | Environment | Staging; build [Needs input]; browser [Needs input] |
 | Severity / Priority | Critical / P0 (proposed) — Unauthorized access to the admin area, no workaround; PO to confirm Priority |
 | Status | New |
-| Reproducibility | Always (3/3) |
+| Reproducibility | 3 of 3 runs (user-reported) |
+| Workaround | None |
 | Pre-conditions | Logged in with a User-role account |
 | Steps to Reproduce | 1. Log in as a regular user 2. Type `/admin` directly in the address bar |
 | Actual Result | The admin page is displayed |
