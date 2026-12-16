@@ -17,7 +17,7 @@ Quantitative thresholds to choose **Go / Conditional Go / No-Go**. These are **p
 
 `Not Run` and `Blocked` are **not** counted as Passed. `Informational` cases (including `Oracle: none` exploratory checks) are excluded from every rate and listed separately. Failures against an `approved default` (when no formal SRS exists) **do** count toward Pass Rate and open defects unless the user explicitly reclassifies them as `Informational`.
 
-`Not Run` cases that need a person or device (real terminal, phone, screen reader) are listed as "Not run: needs person". They do not by themselves force No-Go through the Executed Rate; they cap the verdict at Conditional Go until run, unless the user's thresholds say otherwise.
+A `Not Run` case the available tools cannot run (needs a device, real terminal, phone, screen reader, zoom) is `Not Run - needs person/device`. It is excluded from the Executed Rate denominator ONLY if listed with a reason and an owner; the gate then states the rate both ways (e.g. `68/72 = 94.4%` all cases, `68/68 = 100%` excluding 4 listed). If the excluded cases are P2/P3 the verdict stays Conditional Go; if any is P0/P1 it is No-Go. Unlisted Not Run cases count in the denominator.
 
 A failing case caused by a stale test expectation is a test defect (`qa-e2e-writer` table): fix the test, re-run in the same round and say so; it is not a product defect and no loop back to development. A failure caused by a defect inherited from an earlier round counts with its original severity and is labelled `inherited (Round N)`.
 
