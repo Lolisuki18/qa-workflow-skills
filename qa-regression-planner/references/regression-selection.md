@@ -4,7 +4,7 @@
 
 | Layer | Purpose | Contents | When to use |
 |---|---|---|---|
-| Smoke | Is the build testable at all? | P0 happy paths of main flows: login, core create/read, payment or main transaction | Every new build, first |
+| Smoke | Is the build testable at all? | P0 happy-path subset of main flows (P0 negatives stay in Targeted/Full): login, core create/read, payment or main transaction | Every new build, first |
 | Targeted | Did this change break what it touches? | All cases of changed areas, fixed defects' re-tests, and direct neighbours | Default for a normal fix or small feature |
 | Full | Release confidence | Whole matrix, Manual and Auto | Release candidate, large refactor, schema or framework change, or a failed targeted run |
 
