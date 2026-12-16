@@ -4,6 +4,9 @@ Format: newest first. Skills are prompts, so "breaking" means a change in behavi
 
 ## [Unreleased]
 
+### Changed (friction fixes, QA round 3)
+- `qa-lifecycle`: results file named `results/round-N.json` everywhere. `qa-test-matrix-writer`: RTM gets an `NFR` column for non-functional requirements. `qa-api-tester`: run a copy of apps with hard-coded port/data dir; restart-runner pattern. `qa-defect-writer`: compact path for >10 defects, `Workaround` field, Reproducibility = real "n of m" runs. `qa-regression-planner`: Case A (Pending) vs Case B (hypothetical) split; Smoke = P0 happy-path subset. `qa-summary-reporter`: one Pass Rate formula, Informational excluded.
+
 ### Changed (friction fixes, QA round 2)
 - `qa-summary-reporter`: Not Run cases needing a person/device leave the Executed Rate denominator only when listed with reason and owner; rate stated both ways; P2/P3 stays Conditional Go, P0/P1 is No-Go. `qa-api-tester`/`qa-lifecycle`: results per round (`results/round-N.json`), runners must not overwrite an earlier round. `qa-test-matrix-writer`/`qa-lifecycle`: do not run a generator over a matrix that already has appended Rounds.
 - `qa-gate.py` is described once as an optional hook in the repo's `scripts/` (not inside skill folders, never run by the agent); `scripts/install.py` prints its path after installing `qa-lifecycle` (new `tests/test_install.py`).
