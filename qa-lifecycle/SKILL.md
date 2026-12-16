@@ -33,7 +33,7 @@ Before Phase 1, do these in order:
 ```text
 qa-artifacts/
 ├── tools/                   # optional helper scripts (case list, runner)
-├── results/                 # machine output and raw logs, one file per round (results-r1.json); never overwrite an earlier round
+├── results/                 # machine output and raw logs, one file per round (results/round-N.json); never overwrite an earlier round
 ├── 01-test-plan.md          # Phase 1
 ├── 02-test-matrix.md        # Phase 2 (test cases + RTM)
 ├── 02b-nonfunctional.md     # Phase 2, optional (qa-nonfunctional-writer)
