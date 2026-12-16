@@ -20,12 +20,12 @@ Summary: **9 cases** — P0: 4, P1: 3, P2: 2, P3: 0 · Manual: 2, Auto (browser)
 
 ## RTM
 
-| Req/UC ID | Requirement | Happy path | Negative | Permission | Coverage |
-|---|---|---|---|---|---|
-| REQ-01 | Correct login | TC-LOGIN-001 | TC-LOGIN-007, 008 | N/A (not logged in yet) | Full |
-| REQ-02 | Error on wrong/empty | N/A (requirement describes errors) | TC-LOGIN-002, 003 | N/A | Full |
-| REQ-03 | Lock after 5 failures | TC-LOGIN-005 | TC-LOGIN-004 | N/A | Full |
-| REQ-04 | Only Admin opens /admin | TC-LOGIN-009 | — | TC-LOGIN-006 | Full |
+| Req/UC ID | Requirement | Happy path | Negative | Permission | NFR | Coverage |
+|---|---|---|---|---|---|---|
+| REQ-01 | Correct login | TC-LOGIN-001 | TC-LOGIN-007, 008 | N/A (not logged in yet) | N/A | Full |
+| REQ-02 | Error on wrong/empty | N/A (requirement describes errors) | TC-LOGIN-002, 003 | N/A | N/A | Full |
+| REQ-03 | Lock after 5 failures | TC-LOGIN-005 | TC-LOGIN-004 | N/A | N/A | Full |
+| REQ-04 | Only Admin opens /admin | TC-LOGIN-009 | — | TC-LOGIN-006 | N/A | Full |
 
 Coverage: 4/4 requirements = 100%. Orphan cases: none.
 

@@ -25,7 +25,7 @@ Generates a systematic test case table and an RTM proving requirement coverage. 
 3. **Generate test cases** with the standard columns (below). Group by Module; assign stable IDs `TC-<MODULE>-<3-digit number>` (e.g. `TC-LOGIN-001`). When `02b` is skipped, record non-functional cases here with module `NF-PERF`/`NF-SEC`/... and IDs `TC-NF-001`. A test setup that bypasses the product (aging rows in the test DB, a fake clock) is allowed: name it in Pre-condition as `Setup via test DB`.
 4. **Assign Priority** from the plan's Risk Analysis (table below).
 5. **Assign Execution Type** from the plan's strategy; if the plan is silent, use the hints below and mark as "proposed".
-6. **Build the RTM** and self-check: any requirement missing Negative/Permission → add cases or record why "not applicable" (for single-user CLI/library targets with no auth, state `Permission: N/A (no auth)` once in the RTM summary instead of repeating per row; when one role matrix covers many requirements, write `covered by TC-AUTH-xxx (shared role matrix)` in the Permission column).
+6. **Build the RTM** and self-check: any requirement missing Negative/Permission → add cases or record why "not applicable"; a non-functional requirement (performance, security, a11y, compatibility) has no Happy/Negative/Permission case: put its `TC-NF-xxx`/`NF-xxx` IDs from `../qa-nonfunctional-writer/` in the `NFR` column and the other columns `N/A (NFR)`; it is `Full` once those cases exist (for single-user CLI/library targets with no auth, state `Permission: N/A (no auth)` once in the RTM summary instead of repeating per row; when one role matrix covers many requirements, write `covered by TC-AUTH-xxx (shared role matrix)` in the Permission column).
 7. **Save and present** (last section).
 
 ## Required columns
@@ -65,10 +65,11 @@ How to derive: Risk H×H → P0; H×M or M×H → P1; M×M or L×H → P2; other
 
 Map each requirement 1–1 to test cases:
 
-| Req/UC ID | Requirement | Happy path (TC) | Negative (TC) | Permission (TC) | Coverage |
-|---|---|---|---|---|---|
-| REQ-01 | ... | TC-X-001 | TC-X-002, TC-X-003 | TC-X-004 | Full |
-| REQ-02 | ... | TC-Y-001 | — | N/A (no permissions) | Missing Negative |
+| Req/UC ID | Requirement | Happy path (TC) | Negative (TC) | Permission (TC) | NFR (TC) | Coverage |
+|---|---|---|---|---|---|---|
+| REQ-01 | ... | TC-X-001 | TC-X-002, TC-X-003 | TC-X-004 | N/A | Full |
+| REQ-02 | ... | TC-Y-001 | — | N/A (no permissions) | N/A | Missing Negative |
+| REQ-05 | Page loads < 2 s | N/A (NFR) | N/A (NFR) | N/A (NFR) | NF-PERF-01 | Full |
 
 Rules:
 - Coverage column: `Full` / `Missing <type>` / `None`. Every "N/A" needs a reason.
