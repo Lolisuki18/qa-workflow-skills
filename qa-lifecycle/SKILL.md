@@ -20,13 +20,7 @@ Coordinates five testing phases by calling the right sub-skill at the right time
 
 ## Kickoff (Phase 0)
 
-Before Phase 1, do these in order:
-
-1. Identify the test target: which feature/module/release? Where are the requirements (SRS, Use Case, ticket, codebase)? If unclear, ask at most 3 short questions with default answers.
-2. Check whether `qa-artifacts/` exists. If old files exist, ask: continue from them, isolate under `qa-artifacts/<module>/` (if they belong to another module; see "Module run"), or start over (never overwrite silently).
-3. Check `.gitignore` and `git ls-files qa-artifacts`. If `qa-artifacts/` is not yet tracked or configured, ask **once**, in the same message as the scope summary (never as a separate stop): "Should `qa-artifacts/` be (a) added to `.gitignore` or (b) kept in the repo so the team can see it?" Default (b) if reports are shared with a team/client, (a) for personal use; with no answer, use the default and say so. If the whole project is untracked, skip the question and use (b).
-4. **Project root:** if the project is a subfolder of a larger git repository, the project root is the folder the user named, else the folder with the project manifest; keep `qa-artifacts/` under it and scope git commands to that path.
-5. Summarize the understood scope in 3–5 lines and confirm.
+Read `references/kickoff.md` first. In short: identify the target and requirement source (at most 3 short questions with defaults), never overwrite an existing `qa-artifacts/` silently (continue / isolate under `<module>/` / start over), ask the `.gitignore` question once inside the scope summary (never as a separate stop), confirm the project root and the 3–5 line scope; in that same message ask once whether the user wants the opt-in release gate (default no, a vague answer means off, never enable it yourself; the kickoff reference says how to record and turn it off).
 
 ## Artifact folder
 
@@ -44,19 +38,13 @@ qa-artifacts/
 └── 05-summary-report.md     # Phase 5
 ```
 
-**Module run:** when old files belong to another module, or the user tests several modules, use `qa-artifacts/<module>/` with the same file names and tools under `qa-artifacts/<module>/tools/`. Tell every sub-skill the folder to use; each module has its own approvals. Omit `<module>/` when no other module's artifacts exist (including a repo with one surface, such as a single API); ask once which folder to use only when another module's artifacts already exist.
-
-**Matrix regeneration:** regenerating or correcting `02-test-matrix.md` (for example from a case-list script) without adding, removing or changing the meaning of cases keeps `Status: Approved`; the generator must write the header from the previous file, not a fixed `Draft`. Adding, removing or changing the meaning of cases (including an expected result) needs re-approval: bump the version and ask in one line ("Matrix v0.3 changes TC-X expected result: approved?"); this is not a full stop. `qa-gate.py` is an optional Claude Code hook kept in the skills repo's `scripts/` folder (not inside any skill folder; you never run it; the repo's install script prints its path). It only checks the `Status:` line, so a preserved header passes and a reset to `Draft` blocks Phase 3. No hook installed: just keep `- **Status:**` on its own line.
+**Module run:** several modules or old files of another module → `qa-artifacts/<module>/` with the same file names; tell every sub-skill the folder; each module has its own approvals. Details and **matrix regeneration** (what keeps `Approved`, what needs re-approval): `references/artifact-rules.md`.
 
 Each file starts with a header: phase name, date, version, status (`Draft` / `Approved`), requirement source. The common header, the QA Advisor block and the Hard Stop block are in `references/phase-templates.md` — read it once, when you write the first artifact (Phase 1, or the first phase you run when resuming). The per-file layouts (01..05) are in `references/phase-templates-files.md` — read it only when a phase's sub-skill is not installed or does not spell out that file's sections; read it once, not again for each phase.
 
 ## How to invoke a sub-skill
 
-Wherever a phase says "call skill `qa-<name>`", agents differ in how they load skills, so apply the first option your environment supports:
-
-1. **Skill loading or subagents available:** activate `qa-<name>` through the agent's own mechanism.
-2. **Single-thread agent (no automatic switching):** read `../qa-<name>/SKILL.md` yourself and follow its process in the current conversation; read a file from that skill's `references/` folder only when its process reaches the step that names it, and skip any file already read in this conversation. If the path is not found, search the workspace and installed skill folders for a `qa-<name>` directory.
-3. **Sub-skill not installed:** see "Handling situations" below.
+Read `references/invoke-subskills.md` when unsure how to load `qa-<name>` (skill mechanism → read `../qa-<name>/SKILL.md` yourself → not installed: see "Handling situations").
 
 Whichever way it runs, keep this skill's invariant rules (phase label, anti-hallucination, hard stops) in force.
 
@@ -74,23 +62,13 @@ Whichever way it runs, keep this skill's invariant rules (phase label, anti-hall
 - **HARD STOP:** report case counts by Priority/Execution Type and any uncovered requirements; wait for approval of the matrix (and of 02b when it exists). Do not start Phase 3 before the matrix is `Approved`.
 
 ### Phase 3/5 — Execution & Automation
-- Call skill `qa-e2e-writer`.
-- `Manual` cases → manual run script / exploratory charters. `Auto (browser)` cases → write and run Playwright. - Record **real** results in `03-execution-notes.md` (per case: Pass / Fail / Blocked / Not Run / Informational + evidence). Manual cases: you may run and record one only if you actually executed it and have evidence; otherwise it stays `Not Run`. Cases needing a real person or device (real terminal, phone, screen reader) stay `Not Run` until the user reports a result.
-- Record the environment you actually used (OS, shell, encoding, versions): your shell can differ from the user's, so never assume it matches theirs.
-- `Auto (API)` cases, one route: HTTP endpoints → `qa-api-tester` (when installed; otherwise the API tooling already in the repo); CLI/script → `qa-e2e-writer` CLI section (the slot means "automated non-UI run"); browser UI → `qa-e2e-writer` browser. Non-functional cases (performance, compatibility, security basics) → `qa-nonfunctional-writer` when the plan lists them; accessibility audits → `qa-accessibility-auditor`.
-- No approval stop in Phase 3. When a defect is found, report it immediately and move to Phase 4.
+Read `references/phase3-execution.md` first. Call `qa-e2e-writer` (route API / non-functional / accessibility cases per that file). Record **real** results only in `03-execution-notes.md`; a case never run stays `Not Run`. No approval stop in Phase 3; report a defect immediately and move to Phase 4.
 
 ### Phase 4/5 — Defect Management
-- Call skill `qa-defect-writer` for each defect found in Phase 3 (or reported by the user).
-- Record in `04-defects.md`. QA never closes a defect: after a passed re-test it stays `Re-test` until the user closes it. When a developer reports a fix → run Re-test & Regression Checklist mode and update the status.
-- For each new build, `qa-regression-planner` chooses what to re-run (smoke / targeted / full) and writes `04b-regression-plan.md`. It presents the plan and proceeds on "ok"; for a single-file diff with only smoke/targeted layers it states the plan and continues. This is not an approval stop.
-- You may return to Phase 3 to re-run affected cases; show the loop in the label (`[QA Phase 3/5: Execution — Re-test round 2]`). A re-test round appends a `Round N` section (and bumps the version) to the existing `02b`, `03`, `03c`, `04`, `04b` and `05` files instead of creating new ones. A new feature on an already QA'd module is also a `Round N`: append new cases (continue the TC numbering) to `01`, `02`, `03` etc.; before running a case-list generator under `tools/`, check whether the target matrix already has appended Rounds; if yes, do not run it (add new cases by hand or extend the generator) and say "generator not updated". Runners write to `results/round-N.json`, never over an earlier round.
+Read `references/phase4-defects.md` first. Call `qa-defect-writer` per defect → `04-defects.md`; `qa-regression-planner` → `04b-regression-plan.md` (not an approval stop). QA never closes a defect: it stays `Re-test` until the user closes it. A re-test round appends a `Round N` section; never overwrite an earlier round.
 
 ### Phase 5/5 — Summary Report
-- Call skill `qa-summary-reporter`.
-- Summarize only real numbers from `03-execution-notes.md`, `04-defects.md` and user-provided data. For anything missing, say "no data yet".
-- Output: `05-summary-report.md` with a **Go / Conditional Go / No-Go** verdict. Defects in `Re-test` are listed separately as "Re-test (awaiting user close)".
-- In the same message as the report, ask the user to close the verified defects. With no answer the verdict is "provisional until closed". This is not an approval stop: do not stall Phase 5. Not Run cases that need a person or device are listed as "Not run: needs person" and cap the verdict at Conditional Go.
+Read `references/phase5-summary.md` first. Call `qa-summary-reporter` → `05-summary-report.md` with a **Go / Conditional Go / No-Go** verdict from real numbers only ("no data yet" otherwise). The defect-closure question is not an approval stop; do not stall.
 
 ## Proactive QA Advisor mode
 
@@ -104,24 +82,11 @@ No theory dumps; every piece of advice must tie to the feature being tested.
 
 ## Small scope
 
-**Small scope = ALL of:** about 5 or fewer source files, about 500 lines or fewer, one actor. Keep the same artifact set but make it compact:
-
-- Keep the same 11-column matrix structure (`id | req | module | title | pre | steps | data | expected | oracle | priority | type`) so it stays aligned with `qa-test-matrix-writer`.
-- Skip advisor blocks that would all say N/A; write "advisor: nothing applicable" once.
-- List skills considered and skipped with reasons in the handover note.
-- You may generate the matrix from a case list script, so the table and the runner cannot drift. Keep helper scripts under `qa-artifacts/tools/` (or `qa-artifacts/<module>/tools/`).
-- Case budget and bundling: see `qa-test-matrix-writer`.
-- The hard stops still apply.
+Small scope (all of: about 5 or fewer source files, about 500 lines or fewer, one actor) keeps the same artifacts, matrix columns and hard stops, only compact; see `references/situations.md`.
 
 ## Handling situations
 
-- **Sub-skill not installed:** tell the user, then perform that phase yourself as described above using the templates in `references/phase-templates-files.md` (and the shared blocks in `references/phase-templates.md`), keeping all invariant rules.
-- **User wants to skip phases** (e.g. "just write the Playwright tests"): briefly warn about the risk (no approved plan/cases → coverage gaps), propose a minimal shortcut, proceed if they still want it, and note "Phase X skipped at user request" in the artifact.
-- **Requirements change mid-way:** update `01-test-plan.md` and `02-test-matrix.md` first, bump the version; never edit silently.
-- **Your own factual error in an Approved artifact:** correct it in place, mark it ("corrected in v0.3: was ...") with a line in the artifact's change note, bump the version. Keep `Approved` when scope and case meaning are unchanged; ask for re-approval only when they change.
-- **No specification:** infer requirements from the existing codebase/UI, label them `[Inferred from code — needs confirmation]`, and ask for confirmation at the Phase 1 Hard Stop.
-- **Resuming an old session:** read `qa-artifacts/` to find the unfinished phase, summarize the state, ask where to continue.
-- **Scope:** this skill does not write developers' unit tests; if the user needs them, say that is outside this QA skill set.
+Read `references/situations.md` for: sub-skill not installed, user skips phases, requirements change, error in an Approved artifact, no specification, resuming. Keep every invariant rule in force.
 
 ## Worked example
 

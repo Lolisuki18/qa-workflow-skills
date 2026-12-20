@@ -1,0 +1,7 @@
+# Artifact rules — qa-lifecycle
+
+Read when a module run starts or when `02-test-matrix.md` is regenerated or corrected.
+
+**Module run:** when old files belong to another module, or the user tests several modules, use `qa-artifacts/<module>/` with the same file names and tools under `qa-artifacts/<module>/tools/`. Tell every sub-skill the folder to use; each module has its own approvals. Omit `<module>/` when no other module's artifacts exist (including a repo with one surface, such as a single API); ask once which folder to use only when another module's artifacts already exist.
+
+**Matrix regeneration:** regenerating or correcting `02-test-matrix.md` (for example from a case-list script) without adding, removing or changing the meaning of cases keeps `Status: Approved`; the generator must write the header from the previous file, not a fixed `Draft`. Adding, removing or changing the meaning of cases (including an expected result) needs re-approval: bump the version and ask in one line ("Matrix v0.3 changes TC-X expected result: approved?"); this is not a full stop. `qa-gate.py` is an optional Claude Code hook kept in the skills repo's `scripts/` folder (not inside any skill folder; you never run it; the repo's install script prints its path). It only checks the `Status:` line, so a preserved header passes and a reset to `Draft` blocks Phase 3. No hook installed: just keep `- **Status:**` on its own line.

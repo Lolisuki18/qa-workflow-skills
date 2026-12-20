@@ -1,0 +1,12 @@
+# Kickoff (Phase 0) — qa-lifecycle
+
+Read this at the start of a run, before Phase 1.
+
+Before Phase 1, do these in order:
+
+1. Identify the test target: which feature/module/release? Where are the requirements (SRS, Use Case, ticket, codebase)? If unclear, ask at most 3 short questions with default answers.
+2. Check whether `qa-artifacts/` exists. If old files exist, ask: continue from them, isolate under `qa-artifacts/<module>/` (if they belong to another module; see "Module run"), or start over (never overwrite silently).
+3. Check `.gitignore` and `git ls-files qa-artifacts`. If `qa-artifacts/` is not yet tracked or configured, ask **once**, in the same message as the scope summary (never as a separate stop): "Should `qa-artifacts/` be (a) added to `.gitignore` or (b) kept in the repo so the team can see it?" Default (b) if reports are shared with a team/client, (a) for personal use; with no answer, use the default and say so. If the whole project is untracked, skip the question and use (b).
+4. **Project root:** if the project is a subfolder of a larger git repository, the project root is the folder the user named, else the folder with the project manifest; keep `qa-artifacts/` under it and scope git commands to that path.
+5. Summarize the understood scope in 3–5 lines and confirm.
+6. **Release gate (opt-in, ask once, in that same scope-summary message; never a separate stop):** "Do you want a release gate? If yes, once the summary verdict is No-Go, missing or still Draft, the hook will block release commands (git tag/push --tags, gh release create, npm/twine/cargo publish, docker push, deploy scripts) until the verdict is Go. Default: no." Also say it only works if the user installed `scripts/qa-gate.py` as a hook, and that it can be turned off later by setting `Release gate: off` in `qa-artifacts/00-kickoff.md` or `QA_GATE=off`. Record the answer as one line, `Release gate: on` or `Release gate: off`, in `qa-artifacts/00-kickoff.md` (create it with the scope summary; a module run uses the root file). Only an explicit yes (for example "yes", "on", "enable it") writes `on`; no answer, "later", "maybe", "whatever you think" or any vague reply writes `off`. Never write `on` on your own, never because releases look risky, and never edit this line afterwards unless the user asks. When the user later asks for a release while the gate is on and the verdict is Conditional Go, the user may write `Release approved by: <name>` in `05-summary-report.md`; never write it yourself.
